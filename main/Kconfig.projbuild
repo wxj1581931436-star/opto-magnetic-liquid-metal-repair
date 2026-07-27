@@ -1,0 +1,195 @@
+menu "Liquid metal repair controller"
+
+config LM_GRID_COLUMNS
+    int "LDR grid columns"
+    range 2 4
+    default 4
+
+config LM_GRID_ROWS
+    int "LDR grid rows"
+    range 2 4
+    default 4
+
+config LM_MUX_SETTLE_US
+    int "CD74HC4067 settling time (us)"
+    range 10 1000
+    default 80
+
+config LM_ADC_SAMPLES_PER_CHANNEL
+    int "ADC samples to average for each LDR channel"
+    range 1 16
+    default 3
+
+config LM_USE_SIMULATED_LIGHT
+    bool "Use a simulated light target instead of the MUX/ADC"
+    default y
+    help
+        Keep this enabled before the LDR hardware arrives. The serial log will
+        exercise the full HOME-to-target control path without sensor wiring.
+
+config LM_SIMULATED_LIGHT_CHANNEL
+    int "Simulated brightest LDR channel"
+    range 0 15
+    default 10
+    depends on LM_USE_SIMULATED_LIGHT
+
+config LM_DETECTION_THRESHOLD
+    int "Light detection ADC threshold"
+    range 0 4095
+    default 3800
+
+config LM_USE_WEIGHTED_CENTROID
+    bool "Use weighted centroid instead of strongest LDR"
+    default n
+    help
+        Start with the strongest LDR. Enable this only after the 16-channel
+        readings are stable and the background threshold has been measured.
+
+config LM_SCAN_PERIOD_MS
+    int "Light scan period (ms)"
+    range 50 2000
+    default 250
+
+config LM_LDR_DIAGNOSTIC_MODE
+    bool "Print every LDR raw value instead of driving the stage"
+    default n
+    help
+        Use this to test the 16-channel LDR array by itself. The serial log
+        prints every channel, while motor commands remain disabled.
+
+config LM_STAGE_WIDTH_MM
+    int "Usable X travel (mm)"
+    range 1 300
+    default 60
+
+config LM_STAGE_HEIGHT_MM
+    int "Usable Y travel (mm)"
+    range 1 300
+    default 60
+
+config LM_HOME_X_MM
+    int "Liquid metal HOME X position (mm)"
+    range 0 300
+    default 0
+
+config LM_HOME_Y_MM
+    int "Liquid metal HOME Y position (mm)"
+    range 0 300
+    default 0
+
+config LM_TRANSPORT_SEGMENT_STEPS
+    int "Maximum motor steps in one liquid-metal transport segment"
+    range 1 5000
+    default 160
+
+config LM_CAPTURE_DELAY_MS
+    int "Wait at HOME before liquid-metal transport (ms)"
+    range 0 5000
+    default 500
+
+config LM_RETURN_TO_HOME_BEFORE_TRANSPORT
+    bool "Return magnet to the C2/C3 reservoir before each transport"
+    default n
+    help
+        Keep this disabled during direction and speed calibration. When it is
+        disabled, each new target starts from the magnet's current position.
+
+config LM_TRANSPORT_SEGMENT_DELAY_MS
+    int "Wait after each transport segment (ms)"
+    range 0 2000
+    default 100
+
+config LM_STEPS_PER_MM_X
+    int "X axis steps per mm"
+    range 1 1000
+    default 800
+
+config LM_STEPS_PER_MM_Y
+    int "Y axis steps per mm"
+    range 1 1000
+    default 800
+
+config LM_DEADBAND_STEPS
+    int "Position deadband (steps)"
+    range 0 2000
+    default 80
+
+config LM_ENABLE_MOTOR_OUTPUT
+    bool "Allow STEP pulses to reach motor drivers"
+    default n
+    help
+        Keep this disabled during first wiring checks. Enable it only after
+        motor voltage, current limit, and the stage's free movement are checked.
+
+config LM_RUN_MOTOR_SELF_TEST
+    bool "Run one coordinated X/Y motor self-test after startup"
+    default n
+    help
+        Move X and Y together along a diagonal, then return to the start. This
+        is independent of light detection and does not enable automatic motion.
+
+config LM_MOTOR_SELF_TEST_STEPS
+    int "Motor self-test travel in pulses"
+    depends on LM_RUN_MOTOR_SELF_TEST
+    range 10 8000
+    default 3200
+
+config LM_ENABLE_LIMIT_SWITCHES
+    bool "Enable normally-closed minimum limit switches"
+    default n
+    help
+        With this enabled, a low input means that the carriage is at the origin.
+
+config LM_MUX_S0_GPIO
+    int "MUX S0 GPIO"
+    default 4
+
+config LM_MUX_S1_GPIO
+    int "MUX S1 GPIO"
+    default 5
+
+config LM_MUX_S2_GPIO
+    int "MUX S2 GPIO"
+    default 6
+
+config LM_MUX_S3_GPIO
+    int "MUX S3 GPIO"
+    default 7
+
+config LM_X_STEP_GPIO
+    int "X axis STEP GPIO"
+    default 15
+
+config LM_X_DIR_GPIO
+    int "X axis DIR GPIO"
+    default 16
+
+config LM_Y_STEP_GPIO
+    int "Y axis STEP GPIO"
+    default 18
+
+config LM_Y_DIR_GPIO
+    int "Y axis DIR GPIO"
+    default 21
+
+config LM_X_DIRECTION_INVERTED
+    bool "Invert X positive direction"
+    default n
+
+config LM_Y_DIRECTION_INVERTED
+    bool "Invert Y positive direction"
+    default n
+
+config LM_SHARED_ENABLE_GPIO
+    int "Shared driver ENABLE GPIO (active low)"
+    default 17
+
+config LM_X_LIMIT_GPIO
+    int "X minimum limit switch GPIO"
+    default 10
+
+config LM_Y_LIMIT_GPIO
+    int "Y minimum limit switch GPIO"
+    default 11
+
+endmenu

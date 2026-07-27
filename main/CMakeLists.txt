@@ -1,0 +1,12 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "core/light_locator.c"
+        "core/xy_logic.c"
+        "hardware/mux_ldr.c"
+        "hardware/stepper_axis.c"
+    INCLUDE_DIRS
+        "."
+        "core"
+        "hardware"
+)

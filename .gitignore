@@ -1,0 +1,27 @@
+# ESP-IDF generated configuration and build output
+build/
+build-*/
+sdkconfig
+sdkconfig.old
+
+# IDE and language-server state
+.vscode/
+.clangd/
+compile_commands.json
+
+# Host test binaries and logs
+*.exe
+*.elf
+*.map
+*.log
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Local experiment media and notes
+assets/local/
+*.csv
+
+# Local agent planning notes; not part of the public project
+docs/superpowers/
